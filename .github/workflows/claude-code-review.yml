@@ -166,6 +166,8 @@ jobs:
             gpt-6.1-terra[1m]
             claude-haiku-5-5[1m]
             gpt-6-luna[1m]
+            deepseek-v4.1-flash-1017-uncensored
+            glm5.3-flash:6bit
 
           # claude-code-action の実行時間制限（デフォ 30 分 → 720 分に延長）。
           timeout_minutes: '720'
