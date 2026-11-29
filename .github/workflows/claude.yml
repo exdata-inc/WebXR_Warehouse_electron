@@ -182,10 +182,11 @@ jobs:
           # 無ければ model の次に序列の先頭から続く。リセット時刻まで待った後は序列の
           # 先頭(= 起点モデル)に戻る。新モデルが出たらここに追記するだけでよい。
           model_fallback_chain: |
-            claude-fable-5-1[1m]
-            gpt-6-astra[1m]
+            claude-mythos-5-2[1m]
+            claude-fable-5-2[1m]
+            gpt-6.2-astra[1m]
             claude-opus-5-5[1m]
-            gpt-6.1-sol[1m]
+            gpt-6.2-sol[1m]
             claude-sonnet-5-5[1m]
             gpt-6.1-terra[1m]
             claude-haiku-5-5[1m]
