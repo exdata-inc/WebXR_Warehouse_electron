@@ -23,8 +23,10 @@ env:
   CLAUDE_CODE_ENABLE_TELEMETRY: "1"
   CLAUDE_CODE_ENHANCED_TELEMETRY_BETA: "1"
   # repo の Actions variables で設定した Claude Code 向け env を Claude プロセスへ渡す（未設定なら空文字）
-  CLAUDE_CODE_ATTRIBUTION_HEADER: ${{ vars.CLAUDE_CODE_ATTRIBUTION_HEADER }}
-  CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC: ${{ vars.CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC }}
+  CLAUDE_CODE_ATTRIBUTION_HEADER: ${{ vars.CLAUDE_CODE_ATTRIBUTION_HEADER || '0' }}
+  CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC: ${{ vars.CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC || '1' }}
+  CLAUDE_CODE_AUTO_COMPACT_WINDOW: ${{ vars.CLAUDE_CODE_AUTO_COMPACT_WINDOW || '229376' }}
+  CLAUDE_CODE_MAX_CONTEXT_TOKENS: ${{ vars.CLAUDE_CODE_MAX_CONTEXT_TOKENS || '262144' }}
   OTEL_METRICS_EXPORTER: "otlp"
   OTEL_METRICS_INCLUDE_ENTRYPOINT: "true"
   OTEL_METRICS_INCLUDE_REPOSITORY: "true"
@@ -177,7 +179,7 @@ jobs:
           # 書き換え、(2) それでも認証エラーで落ちたら再取得 + --resume で同一セッションを
           # 再開する（rate limit retry と同じ仕組み。max_retries を消費する）。
           claude_oauth_url: ${{ secrets.CLAUDE_OAUTH_URL }}
-          model: ${{ vars.LLM_BOT_MODEL || secrets.ANTHROPIC_MODEL || vars.ANTHROPIC_MODEL || vars.CLAUDE_MODEL || 'claude-opus-5-5[1m]' }}
+          model: ${{ vars.LLM_BOT_MODEL || secrets.ANTHROPIC_MODEL || vars.ANTHROPIC_MODEL || vars.CLAUDE_MODEL || 'claude-opus-5-5' }}
           # モデル別の限度切れ対策(例: claude-fable-5 の限度だけ先に尽きるケース)。
           # 上の model を起点に、rate limit / モデル利用不可(404)を踏んだら序列のより
           # 下位モデルへ --resume で切り替えて作業を継続する(セッション・会話は引き継ぐ)。
@@ -185,15 +187,15 @@ jobs:
           # 無ければ model の次に序列の先頭から続く。リセット時刻まで待った後は序列の
           # 先頭(= 起点モデル)に戻る。新モデルが出たらここに追記するだけでよい。
           model_fallback_chain: |
-            claude-mythos-5-2[1m]
-            claude-fable-5-2[1m]
-            gpt-6.2-astra[1m]
-            claude-opus-5-5[1m]
-            gpt-6.2-sol[1m]
-            claude-sonnet-5-5[1m]
-            gpt-6.1-terra[1m]
-            claude-haiku-5-5[1m]
-            gpt-6-luna[1m]
+            claude-mythos-5-2
+            claude-fable-5-2
+            gpt-6.3-astra
+            claude-opus-5-5
+            gpt-6.2-sol
+            claude-sonnet-5-5
+            gpt-6.1-terra
+            claude-haiku-5-5
+            gpt-6-luna
             deepseek-v4.1-flash-1017-uncensored
             glm5.3-flash:6bit
 
